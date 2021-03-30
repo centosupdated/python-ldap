@@ -13,8 +13,8 @@
 %bcond_with python2
 
 Name: python-ldap
-Version: 3.1.0
-Release: 5%{?dist}
+Version: 3.3.1
+Release: 1%{?dist}
 License: Python
 Group: System Environment/Libraries
 Summary: An object-oriented API to access LDAP directory servers
@@ -171,6 +171,10 @@ popd
 %{python3_sitearch}/python_ldap-%{version}%{?prerelease}-py%{python3_version}.egg-info
 
 %changelog
+* Wed Oct 21 2020 Christian Heimes <cheimes@redhat.com> - 3.3.1-1
+- New upstream release 3.1.0
+- Reslves: rhbz#1889615
+
 * Fri Nov 16 2018 Lumír Balhar <lbalhar@redhat.com> - 3.1.0-5
 - Require platform-python-setuptools instead of python3-setuptools
 - Resolves: rhbz#1650537
