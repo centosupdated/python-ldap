@@ -14,12 +14,14 @@
 
 Name: python-ldap
 Version: 3.3.1
-Release: 1%{?dist}
+Release: 1.1%{?dist}
 License: Python
 Group: System Environment/Libraries
 Summary: An object-oriented API to access LDAP directory servers
 URL: http://python-ldap.org/
 Source0: https://files.pythonhosted.org/packages/source/p/%{name}/%{name}-%{version}%{?prerelease}.tar.gz
+
+Patch0001: 0001-Fix-SASL-get-set-options-on-big-endian-platforms.patch
 
 ### Build Dependencies ###
 BuildRequires: openldap-devel >= %{openldap_version}
@@ -92,6 +94,7 @@ Provides:  python3-pyldap%{?_isa} = %{version}-%{release}
 %prep
 %setup -qc
 pushd %{name}-%{version}%{?prerelease}
+%patch1 -p1
 popd
 
 mv %{name}-%{version}%{?prerelease} python3
@@ -171,9 +174,13 @@ popd
 %{python3_sitearch}/python_ldap-%{version}%{?prerelease}-py%{python3_version}.egg-info
 
 %changelog
+* Thu Jul 29 2021 Christian Heimes <cheimes@redhat.com> - 3.3.1-1.1
+- Fix SASL get/set options on big endian platforms
+- Resolves: rhbz#1987313
+
 * Wed Oct 21 2020 Christian Heimes <cheimes@redhat.com> - 3.3.1-1
 - New upstream release 3.1.0
-- Reslves: rhbz#1889615
+- Resolves: rhbz#1889615
 
 * Fri Nov 16 2018 Lumír Balhar <lbalhar@redhat.com> - 3.1.0-5
 - Require platform-python-setuptools instead of python3-setuptools
