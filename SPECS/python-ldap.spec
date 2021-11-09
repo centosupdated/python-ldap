@@ -14,7 +14,7 @@
 
 Name: python-ldap
 Version: 3.3.1
-Release: 1.1%{?dist}
+Release: 2%{?dist}
 License: Python
 Group: System Environment/Libraries
 Summary: An object-oriented API to access LDAP directory servers
@@ -174,9 +174,9 @@ popd
 %{python3_sitearch}/python_ldap-%{version}%{?prerelease}-py%{python3_version}.egg-info
 
 %changelog
-* Thu Jul 29 2021 Christian Heimes <cheimes@redhat.com> - 3.3.1-1.1
+* Mon Jun 28 2021 Christian Heimes <cheimes@redhat.com> - 3.3.1-2
 - Fix SASL get/set options on big endian platforms
-- Resolves: rhbz#1987313
+- Resolves: #1931865
 
 * Wed Oct 21 2020 Christian Heimes <cheimes@redhat.com> - 3.3.1-1
 - New upstream release 3.1.0
