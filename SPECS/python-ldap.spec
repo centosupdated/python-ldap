@@ -79,9 +79,9 @@ PYTHONPATH=%{buildroot}%{python3_sitearch} %{__python3} -m unittest discover -v 
 %{python3_sitearch}/python_ldap-%{version}%{?prerelease}-py%{python3_version}.egg-info/
 
 %changelog
-* Thu Aug 25 2022 Simon Pichugin <spichugi@redhat.com> - 3.3.1-9
+* Fri Jul 29 2022 Simon Pichugin <spichugi@redhat.com> - 3.3.1-9
 - Disable openldap-servers tests as the package is fully deprecated
-  Resolves: rhbz#2121547
+  Resolves: rhbz#2102940
 
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 3.3.1-8
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
