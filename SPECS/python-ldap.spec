@@ -4,15 +4,14 @@
 %global openldap_version 2.4.45-4
 
 Name: python-ldap
-Version: 3.3.1
-Release: 9%{?dist}
+Version: 3.4.3
+Release: 2%{?dist}
 License: Python
 Summary: An object-oriented API to access LDAP directory servers
 URL: https://python-ldap.org/
 Source0: https://files.pythonhosted.org/packages/source/p/%{name}/%{name}-%{version}%{?prerelease}.tar.gz
 
-Patch0001: 0001-Fix-SASL-get-set-options-on-big-endian-platforms.patch
-Patch0002: 0001-Disable-openldap-servers-tests.patch
+Patch0001: 0001-Disable-openldap-servers-tests.patch
 
 ### Build Dependencies ###
 BuildRequires: gcc
@@ -79,6 +78,14 @@ PYTHONPATH=%{buildroot}%{python3_sitearch} %{__python3} -m unittest discover -v 
 %{python3_sitearch}/python_ldap-%{version}%{?prerelease}-py%{python3_version}.egg-info/
 
 %changelog
+* Thu Jan 12 2023 Simon Pichugin <spichugi@redhat.com> - 3.4.3-2
+- Fix changelog date typo
+  Related: rhbz#2158289
+
+* Wed Jan 11 2023 Simon Pichugin <spichugi@redhat.com> - 3.4.3-1
+- New upstream release 3.4.3
+  Resolves: rhbz#2158289
+
 * Fri Jul 29 2022 Simon Pichugin <spichugi@redhat.com> - 3.3.1-9
 - Disable openldap-servers tests as the package is fully deprecated
   Resolves: rhbz#2102940
